@@ -20,10 +20,11 @@ home/index.html            Redirect from the old /home URL to /
 404.html                   "Page not found"
 assets/css/site.css        All styles
 assets/js/site.js          Mobile menu + "not connected yet" messages
-assets/img/                Photos, artwork, logos (WebP)
+assets/img/                Photos, artwork, logos (WebP; PNG icons)
 assets/fonts/              Anton and Epilogue (SIL Open Font License)
 assets/docs/               Resource Guide PDF
 favicon.ico
+.nojekyll                  Makes GitHub Pages serve the files as they are
 ```
 
 Each page lives in its own folder (`about/index.html`), so the live URLs
