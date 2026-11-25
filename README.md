@@ -66,9 +66,13 @@ the words between the tags, and commit. A few notes:
   the `conic-gradient(...)` stops (each stop is the running total) and the
   `aria-label` text.
 
-## Placeholders to fill in before going live
+## Before going live
 
-Search for `#TODO-`:
+Remove `<meta name="robots" content="noindex">` from the six pages (it keeps
+the preview out of search engines; `404.html` and the `home/` redirect can
+keep it).
+
+Then fill in the placeholders; search for `#TODO-`:
 
 | Placeholder | Where | What to put there |
 |---|---|---|
