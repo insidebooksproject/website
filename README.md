@@ -3,7 +3,8 @@
 A plain-HTML copy of [insidebooksproject.org](https://insidebooksproject.org/)
 (currently on Squarespace), built so the collective can see what moving to free
 static hosting would look like. It has the same six pages, text, photos, colours
-and fonts as the live site, as of November 2026.
+and fonts as the live site, as of November 2026. GitHub Pages serves a preview
+at <https://insidebooksproject.github.io/website/>.
 
 There is no build step, no framework and no CMS: each page is one HTML file,
 and every page shares one stylesheet and one small script.
@@ -90,10 +91,12 @@ the input to `EMAIL`.
 
 ## Deploying
 
-**GitHub Pages** (no workflow needed): push this repo to GitHub, then go to
-Settings → Pages → "Deploy from a branch", choose `main` and `/ (root)`. To use
-the real domain, add a `CNAME` file containing `insidebooksproject.org`, set the
-same domain in the Pages settings, and point DNS at GitHub Pages.
+**GitHub Pages** (no workflow needed) publishes the preview from `main`,
+`/ (root)` (Settings → Pages → "Deploy from a branch"). To use the real
+domain, add a `CNAME` file containing `insidebooksproject.org`, set the same
+domain in the Pages settings, and point DNS at GitHub Pages. The preview's
+"Page not found" page shows without styles or working links, because the
+root paths in `404.html` only work at the root of a domain.
 
 **Cloudflare Pages** works too: connect the repo, leave the build command empty
 and set the output directory to `/`. That also gives free DNS, and the domain
