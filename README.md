@@ -49,8 +49,9 @@ the words between the tags, and commit. A few notes:
 - **Header and footer are copied into every page.** If you change the menu,
   address, email or social links, make the same change in all seven HTML files
   (the six pages plus `404.html`). A project-wide find-and-replace does it in
-  one step. Pages in folders use `../` in front of links (`../about/`); the
-  home page doesn't (`about/`).
+  one step. Pages in folders use `../` in front of links (`../about/`), the
+  home page doesn't (`about/`), and `404.html` uses root paths (`/about/`),
+  because it is served at whatever URL was missing.
 - **Layout.** Desktop uses a 24-column grid, like Squarespace. Each block says
   which columns it covers, e.g. `style="--col: 14 / span 10"` means "start at
   column 14 and span 10 columns". On phones everything stacks in one column.
