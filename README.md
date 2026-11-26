@@ -3,7 +3,8 @@
 A plain-HTML copy of [insidebooksproject.org](https://insidebooksproject.org/)
 (currently on Squarespace), built so the collective can see what moving to free
 static hosting would look like. It has the same six pages, text, photos, colours
-and fonts as the live site, as of November 2026.
+and fonts as the live site, as of November 2026. GitHub Pages serves a preview
+at <https://insidebooksproject.github.io/website/>.
 
 There is no build step, no framework and no CMS: each page is one HTML file,
 and every page shares one stylesheet and one small script.
@@ -19,10 +20,11 @@ home/index.html            Redirect from the old /home URL to /
 404.html                   "Page not found"
 assets/css/site.css        All styles
 assets/js/site.js          Mobile menu + "not connected yet" messages
-assets/img/                Photos, artwork, logos (WebP)
+assets/img/                Photos, artwork, logos (WebP; PNG icons)
 assets/fonts/              Anton and Epilogue (SIL Open Font License)
 assets/docs/               Resource Guide PDF
 favicon.ico
+.nojekyll                  Makes GitHub Pages serve the files as they are
 ```
 
 Each page lives in its own folder (`about/index.html`), so the live URLs
@@ -48,8 +50,9 @@ the words between the tags, and commit. A few notes:
 - **Header and footer are copied into every page.** If you change the menu,
   address, email or social links, make the same change in all seven HTML files
   (the six pages plus `404.html`). A project-wide find-and-replace does it in
-  one step. Pages in folders use `../` in front of links (`../about/`); the
-  home page doesn't (`about/`).
+  one step. Pages in folders use `../` in front of links (`../about/`), the
+  home page doesn't (`about/`), and `404.html` uses root paths (`/about/`),
+  because it is served at whatever URL was missing.
 - **Layout.** Desktop uses a 24-column grid, like Squarespace. Each block says
   which columns it covers, e.g. `style="--col: 14 / span 10"` means "start at
   column 14 and span 10 columns". On phones everything stacks in one column.
@@ -65,9 +68,13 @@ the words between the tags, and commit. A few notes:
   the `conic-gradient(...)` stops (each stop is the running total) and the
   `aria-label` text.
 
-## Placeholders to fill in before going live
+## Before going live
 
-Search for `#TODO-`:
+Remove `<meta name="robots" content="noindex">` from the six pages (it keeps
+the preview out of search engines; `404.html` and the `home/` redirect can
+keep it).
+
+Then fill in the placeholders; search for `#TODO-`:
 
 | Placeholder | Where | What to put there |
 |---|---|---|
@@ -90,10 +97,12 @@ the input to `EMAIL`.
 
 ## Deploying
 
-**GitHub Pages** (no workflow needed): push this repo to GitHub, then go to
-Settings → Pages → "Deploy from a branch", choose `main` and `/ (root)`. To use
-the real domain, add a `CNAME` file containing `insidebooksproject.org`, set the
-same domain in the Pages settings, and point DNS at GitHub Pages.
+**GitHub Pages** (no workflow needed) publishes the preview from `main`,
+`/ (root)` (Settings → Pages → "Deploy from a branch"). To use the real
+domain, add a `CNAME` file containing `insidebooksproject.org`, set the same
+domain in the Pages settings, and point DNS at GitHub Pages. The preview's
+"Page not found" page shows without styles or working links, because the
+root paths in `404.html` only work at the root of a domain.
 
 **Cloudflare Pages** works too: connect the repo, leave the build command empty
 and set the output directory to `/`. That also gives free DNS, and the domain
