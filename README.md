@@ -50,9 +50,11 @@ the words between the tags, and commit. A few notes:
 - **Header and footer are copied into every page.** If you change the menu,
   address, email or social links, make the same change in all seven HTML files
   (the six pages plus `404.html`). A project-wide find-and-replace does it in
-  one step. Pages in folders use `../` in front of links (`../about/`), the
-  home page doesn't (`about/`), and `404.html` uses root paths (`/about/`),
-  because it is served at whatever URL was missing.
+  one step. Pages in folders use `../` in front of links (`../about/`), while
+  the home page and `404.html` don't (`about/`). `404.html` is served at
+  whatever URL was missing, so a small script at its top resolves its links
+  from the site root: `/website/` on the GitHub Pages preview, `/` on a real
+  domain.
 - **Layout.** Desktop uses a 24-column grid, like Squarespace. Each block says
   which columns it covers, e.g. `style="--col: 14 / span 10"` means "start at
   column 14 and span 10 columns". On phones everything stacks in one column.
@@ -100,9 +102,8 @@ the input to `EMAIL`.
 **GitHub Pages** (no workflow needed) publishes the preview from `main`,
 `/ (root)` (Settings → Pages → "Deploy from a branch"). To use the real
 domain, add a `CNAME` file containing `insidebooksproject.org`, set the same
-domain in the Pages settings, and point DNS at GitHub Pages. The preview's
-"Page not found" page shows without styles or working links, because the
-root paths in `404.html` only work at the root of a domain.
+domain in the Pages settings, and point DNS at GitHub Pages. The "Page not
+found" page works both on the preview and on the real domain, with no change.
 
 **Cloudflare Pages** works too: connect the repo, leave the build command empty
 and set the output directory to `/`. That also gives free DNS, and the domain
