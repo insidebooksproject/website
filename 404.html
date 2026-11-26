@@ -3,6 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // This page is served at whatever URL was missing, at any depth, so its
+    // relative links are resolved against the site root: /website/ on the
+    // GitHub Pages preview (a project site at <name>.github.io/website/), /
+    // on a real domain. In-page links (#main) then get the page's own URL
+    // back, since <base> would send them to the home page.
+    (function () {
+      var project = /\.github\.io$/.test(location.hostname) && location.pathname.match(/^\/[^\/]+\//);
+      var base = document.createElement("base");
+      base.href = project ? project[0] : "/";
+      document.head.appendChild(base);
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.href = location.pathname + location.search + a.getAttribute("href");
+        });
+      });
+    })();
+  </script>
   <title>Page not found &mdash; Inside Books Project</title>
   <meta name="description" content="Inside Books Project">
   <meta name="robots" content="noindex">
@@ -11,12 +29,12 @@
   <meta property="og:title" content="Page not found">
   <meta property="og:description" content="Inside Books Project">
   <meta property="og:image" content="https://insidebooksproject.org/assets/img/logo-512.png">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script src="/assets/js/site.js" defer></script>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,27 +43,27 @@
 <header class="site-header">
   <div class="header-bar">
     <nav class="header-nav" aria-label="Main">
-        <a href="/volunteer/">Volunteer</a>
-        <a href="/donate-books/">Donate Books</a>
-        <a href="/about/">About Us</a>
-        <a href="/resources/">Resources</a>
+        <a href="volunteer/">Volunteer</a>
+        <a href="donate-books/">Donate Books</a>
+        <a href="about/">About Us</a>
+        <a href="resources/">Resources</a>
     </nav>
-    <a class="header-logo" href="/">
-      <img src="/assets/img/logo-horizontal.webp" alt="Inside Books Project" width="943" height="100">
+    <a class="header-logo" href="./">
+      <img src="assets/img/logo-horizontal.webp" alt="Inside Books Project" width="943" height="100">
     </a>
-    <a class="btn header-cta" href="/donate-funds/">Donate funds</a>
+    <a class="btn header-cta" href="donate-funds/">Donate funds</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span></span><span></span>
     </button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="Main (mobile)">
-      <a href="/volunteer/">Volunteer</a>
-      <a href="/donate-books/">Donate Books</a>
-      <a href="/about/">About Us</a>
-      <a href="/resources/">Resources</a>
+      <a href="volunteer/">Volunteer</a>
+      <a href="donate-books/">Donate Books</a>
+      <a href="about/">About Us</a>
+      <a href="resources/">Resources</a>
     </nav>
-    <a class="btn" href="/donate-funds/">Donate funds</a>
+    <a class="btn" href="donate-funds/">Donate funds</a>
   </div>
 </header>
 
@@ -55,7 +73,7 @@
       <div style="--col: 1 / span 14">
         <h1>Page not found</h1>
         <p style="margin-top: 24px">We couldn&rsquo;t find the page you were looking for.</p>
-        <p class="btn-row"><a class="btn" href="/">Go to the home page</a></p>
+        <p class="btn-row"><a class="btn" href="./">Go to the home page</a></p>
       </div>
     </div>
   </section>
@@ -65,7 +83,7 @@
 <footer class="site-footer">
   <div class="grid footer-grid">
     <div class="footer-logo" style="--col: 1 / span 4">
-      <img src="/assets/img/logo-square.webp" alt="Inside Books Project logo: a person with flowing hair reading an open book" width="186" height="186" loading="lazy">
+      <img src="assets/img/logo-square.webp" alt="Inside Books Project logo: a person with flowing hair reading an open book" width="186" height="186" loading="lazy">
     </div>
     <div class="footer-subscribe" style="--col: 6 / span 10">
       <h2>Subscribe</h2>
